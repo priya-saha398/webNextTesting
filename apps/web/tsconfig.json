@@ -1,6 +1,14 @@
 {
   "extends": "@repo/typescript-config/nextjs.json",
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@/components/*": ["components/*"],
+      "@/fonts/*": ["fonts/*"],
+      "@/hooks/*": ["hooks/*"],
+      "@/lib/*": ["lib/*"]
+    },
     "plugins": [
       {
         "name": "next"
@@ -13,6 +21,7 @@
     "**/*.tsx",
     "next-env.d.ts",
     "next.config.js",
+    "tailwind.config.ts",
     ".next/types/**/*.ts"
   ],
   "exclude": ["node_modules"]

@@ -18,6 +18,10 @@ This Turborepo includes the following packages/apps:
 
 - `web`: a [Next.js](https://nextjs.org/) app
 - `@repo/ui`: a stub React component library shared by the `web` application
+- `@repo/components`: reusable app-level UI components for all apps
+- `@repo/fonts`: shared font definitions using `next/font/local`
+- `@repo/hooks`: reusable React hooks for all apps
+- `@repo/lib`: shared helpers (for example `cn`)
 - `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
@@ -68,6 +72,21 @@ pnpm exec turbo build --filter=web
 ```
 
 ### Develop
+
+### Shared structure pattern
+
+`apps/web` includes local folders that mirror shared packages:
+
+- `apps/web/components` -> wraps/uses `@repo/components`
+- `apps/web/fonts` -> wraps/uses `@repo/fonts`
+- `apps/web/hooks` -> wraps/uses `@repo/hooks`
+- `apps/web/lib` -> wraps/uses `@repo/lib`
+
+When you add another app (for example `apps/shop`), install the same workspace packages and use them directly:
+
+```sh
+pnpm --filter shop add @repo/components@workspace:* @repo/fonts@workspace:* @repo/hooks@workspace:* @repo/lib@workspace:* @repo/ui@workspace:*
+```
 
 To develop all apps and packages, run the following command:
 
