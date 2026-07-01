@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { geistMono, geistSans } from "@/fonts";
+import { telenor } from "@/fonts";
 
 export const metadata: Metadata = {
   title: "webNextTesting",
@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans text-foreground`}
+        className={`${telenor.variable} min-h-screen bg-background font-sans text-foreground`}
       >
         {children}
       </body>

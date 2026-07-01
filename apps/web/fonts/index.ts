@@ -1,2 +1,2 @@
-export { geistMono, geistSans } from "@repo/fonts";
+export { telenor } from "@repo/fonts";
 
